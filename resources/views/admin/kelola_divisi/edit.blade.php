@@ -1,0 +1,45 @@
+@extends('admin.layouts.global')
+@section('style')
+    <link rel="stylesheet" href="{{ asset('assets/vendors/select2/select2.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendors/image-uploader/image-uploader.css') }}">
+    <style>
+        table {
+            /* Fixed Table */
+            /* table-layout: fixed; */
+        }
+
+        td {
+            /* white-space: normal !important;
+                word-wrap: break-word; */
+        }
+    </style>
+@endsection
+@section('content')
+    <div class = "page-content">
+        <nav class="page-breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{{ route('dashboard.index') }}">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item active">
+                    <a href="{{ route('kelola-divisi.index') }}">Divisi</a>
+                </li>
+
+                <li class="breadcrumb-item active" aria-current="page">{{ $title }}</li>
+            </ol>
+        </nav>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap grid-margin">
+            <div>
+                <h4 class="mb-3 mb-md-0">{{ $title }}</h4>
+            </div>
+        </div>
+        @livewire('form.divisi-form', [
+            'id' => $id,
+        ])
+    </div>
+@endsection
+
+@section('script')
+    <script src="{{ asset('assets/vendors/select2/select2.min.js') }}"></script>
+@endsection
